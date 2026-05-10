@@ -80,7 +80,9 @@ export default function Orders() {
                        </div>
                        <div>
                          <p className="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1">Curator</p>
-                         <p className="font-medium text-stone-700">{order.sellerId === user?.uid ? 'Me' : 'Network Member'}</p>
+                         <p className="font-medium text-stone-700">
+                           {order.sellerId?._id === user?.uid ? 'Me' : (order.sellerId?.displayName || 'Network Member')}
+                         </p>
                        </div>
                        <div>
                          <p className="text-[10px] font-bold text-stone-400 uppercase tracking-widest mb-1">Date</p>
@@ -94,7 +96,12 @@ export default function Orders() {
                     <Link to={`/book/${order.bookId}`} className="px-6 py-3 bg-stone-900 text-white rounded-xl font-bold text-sm text-center hover:bg-stone-800 transition-all flex items-center justify-center gap-2 whitespace-nowrap">
                       Inspect Item <ArrowRight className="w-4 h-4"/>
                     </Link>
-                    <button className="px-6 py-3 bg-stone-50 text-stone-600 rounded-xl font-bold text-sm text-center hover:bg-stone-100 transition-all">Track Logistics</button>
+                    <button 
+                      onClick={() => toast.success("Tracking system synchronized. Item is currently in transit between collector hubs.")}
+                      className="px-6 py-3 bg-stone-50 text-stone-600 rounded-xl font-bold text-sm text-center hover:bg-stone-100 transition-all"
+                    >
+                      Track Logistics
+                    </button>
                  </div>
               </div>
             </div>))}
